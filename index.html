@@ -123,7 +123,11 @@
     :where(header, #home, #mobile-nav) :where(a, button, select, video):focus-visible { outline-color: var(--esmera-gold); }
 
     section[id] { scroll-margin-top: 6rem; }
-    body { background: #c4a45f; }
+    body { background: #cfd9e2; }
+    #strategy, #services, #contact {
+      background: linear-gradient(135deg, #e3e8ee, #c4cdd8 65%, #dfe5eb);
+    }
+    #about, #why { background: #c4a45f; }
     #strategy, #contact { color: #083832; }
     #strategy [data-i18n="strategy-lead"] { color: #083832; }
     .plate { border-radius: .75rem; color: #edf4f0; background: #10463c; border: 1px solid #326356; }
@@ -181,10 +185,151 @@
   <link rel="icon" href="./assets/images/favicon-esmera.png" type="image/png" sizes="64x64" />
 
   <!-- Brand font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+<style id="editorial-design">
+    body { background: #fff; color: #172822; }
+    .container-narrow { max-width: 82rem; padding-inline: clamp(1.25rem, 5vw, 4.5rem); }
+    .site-header.text-white { background: #fff; color: #12392f; border-bottom: 1px solid #e0e8e3; }
+    .site-header .brand-link span span { color: #12392f; }
+    .site-header .nav-link:hover { background: #edf3ed; }
+    .site-header .language-select { color: #12392f; background: #f2f6f1; border-color: #d6e1d9; }
+    #mobile-menu-btn { border-color: #ccd9d2; min-width: 40px; min-height: 40px; }
+    #home { background: #102e25; }
+    #home::before { background: linear-gradient(90deg, #102e25 0%, #102e25 30%, #102e25e8 39%, #102e2500 79%); }
+    #home .hero-media { left: auto; width: 69%; display: block; object-position: 55% 42%; }
+    .hero-copy { display: grid; align-items: center; min-height: min(39rem, 75svh); padding-block: 4.75rem; }
+    .hero-content { max-width: min(39rem, 58%); }
+    .hero-copy h1 { text-transform: none; font-size: clamp(2.65rem, 5vw, 5rem); line-height: 1.02; letter-spacing: -.065em; font-weight: 800; }
+    .hero-copy p { max-width: 33rem; font-size: clamp(1rem, 1.45vw, 1.2rem); color: #e8f1eb; margin-top: 1.4rem; }
+    .hero-actions .btn { border-radius: 4px; padding: .8rem 1.15rem; }
+    .hero-actions .btn-primary { background: #ebcb82; }
+    #services, #about, #contact { background: #fff; }
+    #strategy, #why { background: #edf3ee; }
+    #services h2, #strategy h2, #about h2, #why h2, #contact h2 { color: #10392e; font-size: clamp(1.95rem, 3vw, 3.1rem); line-height: 1.1; letter-spacing: -.045em; padding: 0; }
+    .plate, #strategy .plate, #contact .plate { background: transparent; color: #283e34; border: 0; border-radius: 0; box-shadow: none; }
+    .plate h3 { color: #10392e; }
+    .plate a:not(.btn-social) { color: #0a4937; }
+    .section-icon { color: #1c674f; }
+    .section-icon .detail { fill: #fff; }
+    .section-icon .line { stroke: #fff; }
+    #strategy .section-icon .detail, #why .section-icon .detail { fill: #edf3ee; }
+    #strategy .section-icon .line, #why .section-icon .line { stroke: #edf3ee; }
+    #services-blocks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.2rem; }
+    #services-blocks .plate, #why-cards .plate, #strategy-items .plate, #contact .plate { border-top: 1px solid #cad8cf; padding: 1.4rem 0 1.65rem; }
+    #services-blocks .plate h3, #strategy-items .plate h3, #why-cards .plate h3 { align-items: center; }
+    .editorial-split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .8fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+    .editorial-photo { width: 100%; height: clamp(25rem, 39vw, 34rem); object-fit: cover; object-position: center 58%; }
+    #strategy-items { grid-template-columns: 1fr; gap: 0; }
+    #strategy-items .plate { padding: .75rem 0; }
+    #strategy-items .plate p { margin: .25rem 0 .25rem 3rem; }
+    #about #about-plate { padding: 0; }
+    #about .editorial-split { grid-template-columns: minmax(0, .92fr) minmax(0, 1fr); }
+    #about .editorial-photo { grid-column: 1; grid-row: 1; }
+    #about .editorial-copy { grid-column: 2; grid-row: 1; }
+    #why-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2rem; }
+    #contact .plate .flex { flex-wrap: wrap; }
+    footer { background: #102e25 !important; }
+    @media (max-width: 950px) { #services-blocks, #why-cards { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+    @media (max-width: 700px) {
+      #home::before { background: linear-gradient(180deg,#102e2520 0%,#102e25dd 52%,#102e25 92%); }
+      #home .hero-media { width: 100%; height: 28rem; object-position: 63% 35%; }
+      .hero-copy { min-height: 35rem; padding-top: 14rem; padding-bottom: 3rem; align-items: end; }
+      .hero-content { max-width: 100%; }
+      .hero-copy h1 { font-size: clamp(2.2rem, 10vw, 3.2rem); }
+      #services-blocks, #why-cards, .editorial-split, #about .editorial-split { grid-template-columns: 1fr; }
+      #about .editorial-copy, #about .editorial-photo { grid-column: auto; grid-row: auto; }
+      .editorial-photo { height: 21rem; }
+    }
+</style>
+<style id="esmera-geometric">/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(./assets/editorial/inter-tight-cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(./assets/editorial/inter-tight-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(./assets/editorial/inter-tight-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(./assets/editorial/inter-tight-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+body { font-family: "Inter Tight", system-ui, sans-serif; letter-spacing: normal; }
+.container-narrow.px-4 { padding-inline: clamp(1.25rem, 5vw, 4.5rem); }
+#about .emerald-list li::before { width: .45rem; height: .45rem; background: #a17527; border-radius: 50%; transform: none; box-shadow: none; }
+.hero-copy h1 { letter-spacing: -.045em; }
+#strategy, #about, #why { position: relative; isolation: isolate; }
+#strategy { background: #f1f5ef; }
+#strategy::before, #about::before, #why::before { content: ""; pointer-events: none; position: absolute; inset: 0; z-index: -1; }
+#strategy::before { background: #dce9df; clip-path: polygon(68% 0,100% 0,100% 100%,55% 100%); }
+#strategy .editorial-photo { clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
+#about { background: #fff; }
+#about::before { background: #edce8d; clip-path: polygon(0 0,25% 0,14% 100%,0 100%); }
+#about .editorial-photo { clip-path: polygon(0 0, 100% 0, 87% 100%, 0 100%); }
+#why { background: #10392e; }
+#why::before { background: #245146; clip-path: polygon(77% 0,100% 0,100% 100%,65% 100%); }
+#why .editorial-split, #why .plate, #why .plate h3, #why h2 { color: #fff; }
+#why .plate { border-color: #a7bcad77; }
+#why .plate p { color: #e1eee6; }
+#why .plate h3::before { content: ""; width: 1.6rem; height: 3px; display: block; background: #e7c481; margin-bottom: .85rem; }
+#strategy h2, #about h2, #why h2 { font-weight: 750; letter-spacing: -.04em; text-wrap: balance; }
+#strategy :is(h3,p), #about p, #about li, #why :is(h3,p) { line-height: 1.5; }
+#strategy .plate p { margin: .35rem 0 0; }
+#strategy .plate h3, #why .plate h3 { display: block; font-size: 1.2rem; font-weight: 650; }
+#strategy [data-i18n="strategy-lead"] { font-weight: 500; }
+#about #about-plate { font-size: 1.06rem; max-width: 65ch; }
+#about #about-plate .emerald-list { display: grid; gap: .5rem; }
+@media (max-width: 700px) {
+    #strategy::before { clip-path: polygon(74% 0,100% 0,100% 100%,96% 100%); }
+    #about::before { clip-path: polygon(0 57%,80% 100%,0 100%); }
+    #strategy .editorial-photo, #about .editorial-photo { clip-path: none; height: 17rem; }
+    #why::before { clip-path: polygon(92% 0,100% 0,100% 100%,78% 100%); }
+}
+</style>
+<style id="esmera-mobile">
+#mobile-overlay { width: 100%; height: 100%; }
+@media (max-width: 700px) {
+  .site-header .container-narrow { gap: .6rem; }
+  .site-header .brand-link { min-width: 0; font-size: .9rem; line-height: 1.12; }
+  .site-header .language-select { min-height: 42px; padding: .45rem .35rem; }
+  .hero-copy h1 { font-size: clamp(1.9rem, 9.1vw, 3.15rem); }
+  .hero-copy { min-height: 0; padding-top: clamp(10rem, 50vw, 15rem); }
+  #services .container-narrow, #strategy .container-narrow, #about .container-narrow,
+  #why .container-narrow, #contact .container-narrow { padding-block: 3rem; }
+  .editorial-split { gap: 1.5rem; }
+}
+@media (max-width: 360px) {
+  .site-header .container-narrow { padding-inline: .8rem; }
+  .site-header .brand-link { gap: .35rem; font-size: .8rem; }
+  .site-header .brand-link img { width: 31px; }
+  .hero-actions { gap: .5rem; }
+  .hero-actions .btn { padding-inline: .7rem; }
+}
+</style>
 </head>
   
 <body class="antialiased text-slate-800">
@@ -242,33 +387,15 @@
 
   <!-- Hero -->
   <section id="home" aria-labelledby="hero-title">
-    <video class="hero-media" id="hero-video" muted loop playsinline preload="none" poster="./assets/images/hero-preview.jpg" aria-hidden="true">
-      <source src="./assets/videos/hero.mp4" type="video/mp4" />
-    </video>
-    <div class="hero-copy mx-auto container-narrow px-4">
-      <h1 id="hero-title" data-i18n="hero-sub">Energy and industrial recruitment</h1>
+    <img class="hero-media" src="./assets/editorial/engineers.webp" alt="" fetchpriority="high" decoding="async" />
+    <div class="hero-copy mx-auto container-narrow px-4"><div class="hero-content">
+      <h1 id="hero-title" data-i18n="hero-sub">Recruitment for energy and industry</h1>
       <p data-i18n="hero-sub-2"></p>
       <div class="hero-actions">
         <a href="#contact" class="btn btn-primary" data-i18n="cta1">Discuss your hiring needs</a>
         <a href="#services" class="btn btn-secondary" data-i18n="cta2">Our services</a>
       </div>
     </div>
-  </section>
-
-  <!-- Strategy -->
-  <section id="strategy">
-    <div class="mx-auto container-narrow px-4 py-16">
-      <h2 class="text-2xl md:text-3xl font-bold" data-i18n="strategy-title"></h2>
-      <p class="mt-2 font-bold text-black" data-i18n="strategy-lead"></p>
-      <ul class="mt-6 grid gap-4 md:grid-cols-2" id="strategy-items"></ul>
-    </div>
-  </section>
-
-  <!-- About -->
-  <section id="about" class="relative">
-    <div class="mx-auto container-narrow px-4 py-16">
-      <h2 class="text-2xl md:text-3xl font-bold pl-6" data-i18n="about-title"></h2>
-      <div class="mt-6 plate p-6" id="about-plate"></div>
     </div>
   </section>
 
@@ -278,6 +405,23 @@
       <h2 class="text-2xl md:text-3xl font-bold" data-i18n="services-title"></h2>
       <div id="services-blocks" class="mt-8 grid gap-6 md:grid-cols-2"></div>
     </div>
+  </section>
+
+  <!-- Strategy -->
+  <section id="strategy">
+    <div class="mx-auto container-narrow px-4 py-16 editorial-split"><div class="editorial-copy">
+      <h2 class="text-2xl md:text-3xl font-bold" data-i18n="strategy-title"></h2>
+      <p class="mt-2 font-bold text-black" data-i18n="strategy-lead"></p>
+      <ul class="mt-6 grid gap-4 md:grid-cols-2" id="strategy-items"></ul>
+</div><img class="editorial-photo" src="./assets/editorial/offshore-platform.webp" alt="" decoding="async" /></div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="relative">
+    <div class="mx-auto container-narrow px-4 py-16 editorial-split"><div class="editorial-copy">
+      <h2 class="text-2xl md:text-3xl font-bold pl-6" data-i18n="about-title"></h2>
+      <div class="mt-6 plate p-6" id="about-plate"></div>
+</div><img class="editorial-photo" src="./assets/editorial/meeting.webp" alt="" decoding="async" /></div>
   </section>
 
   <!-- Why Us -->
@@ -343,8 +487,8 @@
       "languageLabel": "Language",
       "menuOpen": "Open menu",
       "menuClose": "Close menu",
-      "heroSub": "Energy and industrial recruitment",
-      "heroSub2": "We recruit specialists and executives for energy, industrial and engineering projects. We also provide project staffing, operations and maintenance support, and corporate training.",
+      "heroSub": "Recruitment for energy and industry",
+      "heroSub2": "Technical recruitment, executive search and project staffing in Kazakhstan and international markets.",
       "cta1": "Discuss your hiring needs",
       "cta2": "Our services",
       "strategyTitle": "Our Strategy",
@@ -410,12 +554,12 @@
       "languageLabel": "Язык",
       "menuOpen": "Открыть меню",
       "menuClose": "Закрыть меню",
-      "heroSub": "Подбор специалистов для энергетики и промышленности",
-      "heroSub2": "Подбираем специалистов и руководителей для энергетических, промышленных и инжиниринговых проектов. Помогаем комплектовать проектные команды, обеспечивать эксплуатацию и техническое обслуживание, организовывать корпоративное обучение.",
+      "heroSub": "Специалисты для энергетики и промышленности",
+      "heroSub2": "Подбираем технических специалистов и руководителей, комплектуем проектные команды в Казахстане и за рубежом.",
       "cta1": "Обсудить подбор",
       "cta2": "Наши услуги",
       "strategyTitle": "Наша стратегия",
-      "strategyLead": "Наша стратегия строится на четырёх столпах:",
+      "strategyLead": "Четыре направления нашей работы",
       "strategyItems": [
         "Международный рекрутмент для стран Залива — Привлечение высококвалифицированных казахстанских специалистов для Катара, Саудовской Аравии и других стран региона.",
         "Развитие Local Content в Казахстане — Поддержка роста молодых национальных специалистов и повышение квалификаций для крупных промышленных и энергетических проектов через инвестиции в государственные и молодежные программы РК.",
@@ -455,7 +599,7 @@
       "whyCards": [
         "Международная экспертиза + личный подход — Сочетаем глобальные практики с индивидуальной стратегией для каждого клиента и кандидата.",
         "Интегрированные решения — От подбора и аутсорсинга расчёта заработной платы до обучения и сертификации — весь жизненный цикл талантов.",
-        "Стандарты и защита данных — Соответсвие принципам ISO 30405:2023 / ISO 45001:2018 / ISO 14001:2015; приверженность конвенциям МОТ и практикам HSE; сильная информационная безопасность.",
+        "Стандарты и защита данных — Соответствие принципам ISO 30405:2023 / ISO 45001:2018 / ISO 14001:2015; приверженность конвенциям МОТ и практикам HSE; сильная информационная безопасность.",
         "Продвинутая оценка и развитие — Инструменты SHL, Hogan, Talent Q — точная оценка и поддержка непрерывного обучения.",
         "ESG и устойчивое развитие — Три столпа: Люди (справедливость, инклюзия, рост); Планета (ответственность, снижение следа); Прибыль (долгосрочная ценность).",
         "Стратегическое партнёрство — Мы становимся вашим надёжным партнёром в построении эффективных, устойчивых команд."
@@ -463,7 +607,7 @@
       "aboutTitle": "О нас",
       "aboutText": "Esmera Global Solutions — консалтинговая и рекрутинговая компания, применяющая международные стандарты лучшей практики, сформированные в энергетической отрасли. Мы предоставляем услуги по подбору персонала, проектной поддержке и консалтингу в сферах нефти и газа, промышленного строительства и возобновляемой энергетики.<br><br>Основана в Аксае (Западный Казахстан) — центре отраслевой экспертизы рядом с крупными международными проектами региона. Эта среда сформировала наш практический взгляд на операционные задачи крупных проектов и потребности в узкопрофильных кадрах.<br><br>Команда консультантов и руководство Esmera Global Solutions совокупно имеют более 30 лет международного опыта, приобретённого в сотрудничестве с ведущими операторами и EPC-подрядчиками в СНГ и за его пределами.<br><br>Этот опыт мы переводим в измеримую ценность для клиентов:",
       "aboutBullets": [
-        "Современные HR-и отраслевые аналитические инструменты по мировым best practices.",
+        "Современные инструменты HR-аналитики и отраслевые данные.",
         "Сильные компетенции в привлечении, оценке и интеграции технических и управленческих специалистов.",
         "Гибкие, инновационные решения по подбору и поддержке проектов, учитывающие динамику рынка.",
         "Прозрачность, этика и соблюдение международных стандартов комплаенса и защиты данных."
@@ -544,20 +688,6 @@
 
   <script>
   'use strict';
-
-  const heroVideo = document.getElementById('hero-video');
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  function syncHeroMotion() {
-    if (reduceMotion.matches) {
-      heroVideo.pause();
-      return;
-    }
-    heroVideo.play().catch(() => {
-      // Keep the poster visible when the browser blocks autoplay.
-    });
-  }
-  reduceMotion.addEventListener('change', syncHeroMotion);
-  syncHeroMotion();
 
   /* i18n parse (BOM-safe) */
   const dataEl = document.getElementById('i18n-data');
@@ -650,8 +780,6 @@
         const desc = parts.join(' — ');
         const h = document.createElement('h3');
         h.className='font-bold text-lg flex items-center gap-2';
-        const icons = ['globe', 'person', 'training', 'staffing'];
-        h.appendChild(makeSectionIcon(icons[idx % icons.length]));
         h.appendChild(document.createTextNode(title));
         li.appendChild(h);
         if (desc && desc.trim().length){
@@ -700,8 +828,6 @@
         div.className='plate p-6 shadow';
         const h=document.createElement('h3');
         h.className='font-semibold flex items-center gap-2';
-        const icons = ['globe', 'staffing', 'shield', 'assessment', 'leaf', 'partnership'];
-        h.appendChild(makeSectionIcon(icons[i % icons.length]));
         const titlePart = (t.includes(' — ') ? t.split(' — ')[0] : t);
         h.appendChild(document.createTextNode(titlePart));
         div.appendChild(h);
@@ -775,9 +901,13 @@
     const languageSelect = document.getElementById('site-language');
     languageSelect.addEventListener('change', () => {
       render(languageSelect.value);
+      const localeUrl = new URL(location.href);
+      localeUrl.searchParams.set('lang', languageSelect.value);
+      history.replaceState(history.state, '', localeUrl);
+
       const url = new URL(location.href);
       url.searchParams.set('lang', languageSelect.value);
-      history.replaceState(history.state, '', url);
+
     });
 
     // mobile nav
