@@ -335,7 +335,7 @@ body { font-family: "Inter Tight", system-ui, sans-serif; letter-spacing: normal
       #home .hero-copy h1 { font-size: clamp(2.3rem, 4.55vw, 4.15rem); }
     }
     @media (max-width: 700px) {
-      #home .hero-media { height: auto; aspect-ratio: 3 / 2; object-position: center; }
+      #home .hero-media { height: auto; aspect-ratio: 3 / 2; object-position: center 35%; }
       #home::before { height: min(70vw, 29rem); background: linear-gradient(180deg, transparent 55%, #102e25 96%); }
       #home .hero-copy { padding-top: clamp(13rem, 65vw, 27rem); }
     }
@@ -397,7 +397,7 @@ body { font-family: "Inter Tight", system-ui, sans-serif; letter-spacing: normal
 
   <!-- Hero -->
   <section id="home" aria-labelledby="hero-title">
-    <img class="hero-media" src="./assets/editorial/engineers.webp" alt="" fetchpriority="high" decoding="async" />
+    <img class="hero-media" src="./assets/editorial/engineer-hero.webp" alt="" fetchpriority="high" decoding="async" />
     <div class="hero-copy mx-auto container-narrow px-4"><div class="hero-content">
       <h1 id="hero-title" data-i18n="hero-sub">Recruitment for energy and industry</h1>
       <p data-i18n="hero-sub-2"></p>
