@@ -99,6 +99,39 @@
     .site-header, #mobile-nav .panel { background: var(--esmera-green); }
     .brand-link { display: inline-flex; align-items: center; gap: .6rem; font-size: 1.1rem; font-weight: 800; line-height: 1.2; }
     .brand-link img { flex-shrink: 0; object-fit: contain; }
+    .holiday-gift {
+      position: relative;
+      flex: 0 0 16px;
+      height: 12px;
+      margin: 5px 2px 0 0;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #b48335 0 42%, #f7df9c 42% 58%, #c49749 58%);
+    }
+    .holiday-gift::before {
+      content: "";
+      position: absolute;
+      inset: -2px -1px auto;
+      height: 4px;
+      border-radius: 1px;
+      background: linear-gradient(90deg, #dfb968 0 43%, #fff0bf 43% 57%, #dfb968 57%);
+    }
+    .holiday-gift i::before,
+    .holiday-gift i::after {
+      content: "";
+      position: absolute;
+      bottom: 100%;
+      width: 7px;
+      height: 5px;
+      border: 1.5px solid #edcd83;
+      border-radius: 65% 65% 15% 65%;
+      transform: rotate(20deg);
+      left: 1px;
+    }
+    .holiday-gift i::after {
+      left: auto;
+      right: 1px;
+      transform: scaleX(-1) rotate(20deg);
+    }
     .brand-link span span, .jobs-nav { color: var(--esmera-gold); }
     .nav-link { padding: .5rem .6rem; border-radius: .35rem; font-size: .875rem; font-weight: 700; }
     .nav-link:hover { background: #ffffff1a; }
@@ -184,6 +217,7 @@
       <a href="#home" class="brand-link">
         <img src="./assets/images/logo.png" alt="" width="44" height="44" />
         <span>Esmera <span>Global Solutions</span></span>
+        <span class="holiday-gift" aria-hidden="true"><i></i></span>
       </a>
 
       <nav class="hidden lg:flex items-center gap-1" id="top-nav">
