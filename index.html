@@ -330,6 +330,16 @@ body { font-family: "Inter Tight", system-ui, sans-serif; letter-spacing: normal
   .hero-actions .btn { padding-inline: .7rem; }
 }
 </style>
+<style id="esmera-hero-framing">
+    @media (min-width: 701px) {
+      #home .hero-copy h1 { font-size: clamp(2.3rem, 4.55vw, 4.15rem); }
+    }
+    @media (max-width: 700px) {
+      #home .hero-media { height: auto; aspect-ratio: 3 / 2; object-position: center; }
+      #home::before { height: min(70vw, 29rem); background: linear-gradient(180deg, transparent 55%, #102e25 96%); }
+      #home .hero-copy { padding-top: clamp(13rem, 65vw, 27rem); }
+    }
+</style>
 </head>
   
 <body class="antialiased text-slate-800">
