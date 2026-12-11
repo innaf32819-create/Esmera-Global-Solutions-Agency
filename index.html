@@ -4,7 +4,7 @@
   <!-- Hreflang (one set only) -->
   <link rel="alternate" hreflang="en" href="https://www.esmerasol.com/?lang=en" />
   <link rel="alternate" hreflang="ru" href="https://www.esmerasol.com/?lang=ru" />
-  <link rel="alternate" hreflang="KZ" href="https://www.esmerasol.com/?lang=KZ" />
+  <link rel="alternate" hreflang="kk" href="https://www.esmerasol.com/?lang=KZ" />
   <link rel="alternate" hreflang="x-default" href="https://www.esmerasol.com/" />
 
   <meta charset="UTF-8" />
@@ -12,7 +12,7 @@
 
   <!-- concise title -->
   <title>Esmera Global Solutions — Energy Recruitment & Training</title>
-  <meta name="theme-color" content="#0b1320" />
+  <meta name="theme-color" content="#083832" />
 
   <!-- Primary SEO -->
   <link rel="canonical" href="https://www.esmerasol.com/" />
@@ -87,54 +87,51 @@
   <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
-    /* Base visuals */
-    .bg-emerald-gradient { background: linear-gradient(180deg,#0f172a 0%,#022c22 60%,#065f46 100%); }
-    .frosted { backdrop-filter: blur(8px); background: rgba(255,255,255,0.85); }
-    .container-narrow { max-width: 1080px; }
-    .nav-link { padding: 0.35rem 0.5rem; border-radius: 0.5rem; font-size: 0.75rem; font-weight:600; }
-    .nav-link:hover { background: rgba(255,255,255,0.10); }
+    :root {
+      --esmera-green: #083832;
+      --esmera-gold: #d8b66b;
+      --esmera-paper: #f5f7f6;
+      --esmera-border: #dce6e1;
+    }
 
-    /* Hero media */
-    #home { position: relative; }
-    #home .hero-media { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center center; z-index:-2; background:#0b1320; }
-    #home .hero-scrim { position:absolute; inset:0; background:transparent; z-index:-1; pointer-events:none; }
-    #home.has-hero-overlay .hero-scrim { background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.28)); }
-    #home h1, #home p { text-shadow: none; }
+    body { background: var(--esmera-paper); }
+    .container-narrow { max-width: 76rem; }
+    .site-header, #mobile-nav .panel { background: var(--esmera-green); }
+    .brand-link { display: inline-flex; align-items: center; gap: .6rem; font-size: 1.1rem; font-weight: 800; line-height: 1.2; }
+    .brand-link img { flex-shrink: 0; object-fit: contain; }
+    .brand-link span span, .jobs-nav { color: var(--esmera-gold); }
+    .nav-link { padding: .5rem .6rem; border-radius: .35rem; font-size: .875rem; font-weight: 700; }
+    .nav-link:hover { background: #ffffff1a; }
+    .language-select { background: var(--esmera-green); color: #fff; padding: .45rem; border: 1px solid #ffffff55; border-radius: .35rem; font-size: .875rem; }
 
-    /* Buttons */
-    .btn { display:inline-flex; align-items:center; justify-content:center; font-weight:700; padding:0.75rem 1.25rem; border-radius:0; box-shadow:0 2px 6px rgba(0,0,0,.15); }
-    .btn-primary { background:#000; color:#fff; }
-    .btn-primary:hover { background:#111; }
-    .btn-secondary { background:#000; color:#fff; }
-    .btn-secondary:hover { background:#111; }
+    #home { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 2rem; width: calc(100% - 2rem); }
+    .hero-copy { background: var(--esmera-green); color: #fff; padding: clamp(1.5rem, 5vw, 4rem); }
+    .hero-copy h1 { font-size: clamp(2.1rem, 4vw, 3.75rem); line-height: 1.08; text-wrap: balance; }
+    .hero-copy p { color: #e1ebe7; line-height: 1.65; margin-top: 1.25rem; max-width: 46ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+    .hero-media { min-width: 0; position: relative; background: var(--esmera-green); }
+    .hero-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .65rem 1rem; border: 1px solid transparent; border-radius: .35rem; font-weight: 800; }
+    .btn-primary { color: var(--esmera-green); background: var(--esmera-gold); }
+    .btn-primary:hover { background: #ead199; }
+    .btn-secondary { color: #fff; border-color: #ffffff77; }
+    .btn-secondary:hover { background: #ffffff1a; }
+    :where(a, button, select, video):focus-visible { outline: 2px solid #997226; outline-offset: 3px; }
+    :where(header, #home, #mobile-nav) :where(a, button, select, video):focus-visible { outline-color: var(--esmera-gold); }
 
-    /* Lang buttons */
-    .btn-flag{ border-radius:0; font-weight:700; background:#065f46; color:#dfe6ef; border:1px solid #10b981; padding:0.35rem 0.6rem; font-size:0.75rem; line-height:1; }
-    .btn-flag:hover{ background:#047857; }
-    .btn-flag:focus-visible{ outline:2px solid #34d399; outline-offset:2px; }
-    .lang-en,.lang-ru,.lang-KZ{ background:#065f46; color:#dfe6ef; border-color:#10b981; }
+    section[id] { scroll-margin-top: 6rem; }
+    .plate { background: #fff; border: 1px solid var(--esmera-border); border-radius: .5rem; color: #31483e; }
+    .plate h2, .plate h3, .plate .lucide { color: var(--esmera-green); }
+    .plate .lucide { fill: #d8b66b55; flex-shrink: 0; }
+    .plate a:not(.btn-social) { color: var(--esmera-green); text-decoration: underline; text-underline-offset: .2em; }
+    .plate a.contact-email { overflow-wrap: anywhere; }
 
-    /* Plates */
-    .plate{ position:relative; border-radius:14px; background:linear-gradient(135deg,#006b5b 0%, #00483f 55%, #001311 85%, #000 100%) !important; color:#fff !important; border:0 !important; box-shadow: 0 14px 28px rgba(0,0,0,.45), 0 2px 10px rgba(0,0,0,.35), 0 0 34px rgba(0,107,91,.25); }
-    .plate::before{ content:""; position:absolute; inset:0; pointer-events:none; border-radius:14px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), inset 0 0 22px rgba(16,185,129,.08); }
-    .plate h2, .plate h3{ color:#fff !important; font-weight:800; letter-spacing:-.01em; }
-    .plate p, .plate li, .plate span, .plate a:not(.btn-social){ color:#fff !important; opacity:.96; text-shadow:none; background:none; -webkit-text-fill-color:initial; }
-    .plate a{ text-decoration: underline; text-underline-offset:4px; }
-    .plate .lucide{ color:#10b981 !important; stroke:#10b981 !important; stroke-width:1.6; opacity:.95; }
-
-    /* About */
-    #about { position: relative; }
-    #about::before { content: none; }
-    #about .plate{ position:relative; border-radius:14px; background: rgba(255,255,255,0.55) !important; color:#0f172a !important; border:0 !important; backdrop-filter: blur(10px); box-shadow: 0 10px 28px rgba(0,0,0,.25); }
-    #about .plate h1,#about .plate h2,#about .plate h3,#about .plate p,#about .plate li,#about .plate span,#about .plate a{ color:#0f172a !important; -webkit-text-fill-color: initial; background:none; text-shadow:none; }
-    #about .plate a{ text-decoration: underline; text-underline-offset:4px; color:#065f46 !important; }
-    @media (max-width: 768px){ #about .plate{ background: rgba(255,255,255,0.68) !important; } }
-
-    /* Anchor offset */
-    section[id]{ scroll-margin-top: 140px; }
-
-    /* Metallic heading */
-    .metallic{ background: linear-gradient(180deg,#fbfcfd 0%, #eef2f5 30%, #d6dce2 55%, #f7f9fb 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; text-shadow: 0 1px 0 rgba(255,255,255,.5), 0 2px 10px rgba(255,255,255,.18), 0 2px 8px rgba(0,0,0,.22); letter-spacing: .2px; }
+    @media (max-width: 767px) {
+      #home { grid-template-columns: minmax(0, 1fr); margin-top: 1rem; }
+      .hero-media { aspect-ratio: 16 / 9; }
+      .brand-link { font-size: .875rem; }
+      .brand-link img { width: 36px; height: 36px; }
+    }
 
     /* Lists */
     #strategy-items{ list-style:none; padding-left:0; margin-left:0; }
@@ -144,15 +141,6 @@
 
     /* Contact emails */
     .contact-email, .contact-email span { text-decoration: none !important; font-weight: 700 !important; }
-
-    /* Page background — darker metallic gradient */
-    .bg-metallic{
-      background:
-        radial-gradient(1200px 800px at 20% 10%, rgba(0,0,0,0.06), transparent 60%),
-        radial-gradient(900px 600px at 80% 90%, rgba(0,0,0,0.04), transparent 55%),
-        linear-gradient(135deg,#e3e8ee 0%, #d7e0e8 28%, #c4cdd8 60%, #dfe5eb 100%);
-    }
-    section h2, section h3{color:#000;}
 
     /* Social buttons */
     .btn-social{position:relative;display:inline-flex;align-items:center;gap:.6rem;padding:.6rem 1rem;border-radius:9999px;font-weight:700;text-decoration:none !important;line-height:1;background:transparent;color:#fff;border:0;box-shadow:0 8px 20px rgba(0,0,0,.20);transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;overflow:hidden;backdrop-filter:saturate(120%) blur(4px);cursor:pointer;}
@@ -169,25 +157,17 @@
     :root{ --brand-font: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji'; }
     body{ font-family: var(--brand-font); letter-spacing:.2px; }
     h1,h2,h3{ font-weight:800; letter-spacing:-.01em; }
-    .btn, .btn-flag{ font-family: var(--brand-font); }
+    .btn{ font-family: var(--brand-font); }
     header span[class*="font-extrabold"]{ letter-spacing:-.01em; }
-
-    /* Hero fallback image + overlay */
-    #home.parallax .hero-image{ background-attachment: fixed; }
-    #home .hero-image{ position:absolute; inset:0; z-index:-3; background-image:url('./assets/images/hero-industrial.jpg'); background-size:cover; background-position:center; background-repeat:no-repeat; opacity:1; transition:opacity .6s ease; }
-    #home .hero-cinematic{ position:absolute; inset:0; z-index:-1; pointer-events:none; background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(2,44,34,0.55) 40%, rgba(0,0,0,0.65) 100%), radial-gradient(1200px 600px at 20% 30%, rgba(16,185,129,0.15), transparent 60%), radial-gradient(900px 500px at 80% 70%, rgba(16,185,129,0.10), transparent 60%); }
-    @media (max-width: 767px){ #home.parallax .hero-image{ background-attachment: scroll; } }
-
-    .brand-name{ word-spacing:0.5em; }
 
     /* Mobile nav panel */
     #mobile-nav{ display:none; }
     #mobile-nav.open{ display:block; }
     #mobile-nav{ position: fixed; inset: 0; z-index: 50; }
-    #mobile-nav .panel{ position:absolute; right:0; top:0; height:100%; width:85vw; max-width:360px; background:#0a0a0a; color:#fff; box-shadow: -12px 0 28px rgba(0,0,0,.45); transform: translateX(100%); transition: transform .25s ease; }
+    #mobile-nav .panel{ position:absolute; right:0; top:0; height:100%; width:85vw; max-width:360px; background:var(--esmera-green); color:#fff; box-shadow: -12px 0 28px rgba(0,0,0,.45); transform: translateX(100%); transition: transform .25s ease; }
     #mobile-nav.open .panel{ transform: translateX(0); }
     #mobile-nav .overlay{ position:absolute; inset:0; background: rgba(0,0,0,.6); }
-    @media (min-width: 768px){ #mobile-nav{ display:none !important; } }
+    @media (min-width: 1024px){ #mobile-nav{ display:none !important; } }
   </style>
 
   <!-- Brand font -->
@@ -195,52 +175,35 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- JSON-LD: VideoObject -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "VideoObject",
-    "name": "Esmera Global Solutions — Intro",
-    "description": "Hero background video showing energy industry visuals for the energy & industrial recruitment agency.",
-    "thumbnailUrl": "https://www.esmerasol.com/assets/images/hero.jpg",
-    "uploadDate": "2025-10-19",
-    "contentUrl": "https://www.esmerasol.com/assets/videos/hero.mp4",
-    "embedUrl": "https://www.esmerasol.com/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Esmera Global Solutions",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://www.esmerasol.com/assets/images/logo.png"
-      }
-    }
-  }
-  </script>
 </head>
   
-<body class="antialiased text-slate-800 bg-metallic">
+<body class="antialiased text-slate-800">
   <!-- Header / Nav -->
-  <header class="sticky top-0 z-40 bg-black/70 text-white backdrop-blur border-b border-white/10">
+  <header class="site-header sticky top-0 z-40 text-white">
     <div class="mx-auto container-narrow px-4 py-3 flex items-center gap-4">
-      <img src="./assets/images/logo.png" alt="Esmera Logo" class="h-16 md:h-20 w-auto" />
-      <span class="font-extrabold tracking-tight text-base md:text-lg whitespace-nowrap brand-name">ESMERA GLOBAL SOLUTIONS</span>
+      <a href="#home" class="brand-link">
+        <img src="./assets/images/logo.png" alt="" width="44" height="44" />
+        <span>Esmera <span>Global Solutions</span></span>
+      </a>
 
-      <nav class="hidden md:flex items-center gap-0.5 text-xs md:ml-6 lg:ml-10" id="top-nav">
+      <nav class="hidden lg:flex items-center gap-1" id="top-nav">
         <a href="#home" class="nav-link">Home</a>
         <a href="#strategy" class="nav-link">Strategy</a>
         <a href="#services" class="nav-link">Services</a>
         <a href="#why" class="nav-link">Why Us</a>
         <a href="#about" class="nav-link">About</a>
         <a href="#contact" class="nav-link">Contacts</a>
+        <a href="https://esmera-talent-start.astute-gull-7418.chatgpt.site/" class="nav-link jobs-nav">Esmera Jobs</a>
       </nav>
 
       <div class="ml-auto flex items-center gap-2">
-        <!-- Language Switcher -->
-        <button class="btn btn-secondary btn-flag text-xs lang-en" data-lang-btn="en" aria-label="English">EN</button>
-        <button class="btn btn-secondary btn-flag text-xs lang-KZ" data-lang-btn="KZ" aria-label="Қазақша">KZ</button>
-        <button class="btn btn-secondary btn-flag text-xs lang-ru" data-lang-btn="ru" aria-label="Русский">RU</button>
+        <select id="site-language" class="language-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="KZ">Қазақша</option>
+          <option value="ru">Русский</option>
+        </select>
         <!-- Mobile menu toggle -->
-        <button id="mobile-menu-btn" class="md:hidden p-2 rounded border border-white/10 hover:bg-white/10" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">
+        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded border border-white/10 hover:bg-white/10" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
@@ -248,7 +211,7 @@
   </header>
 
   <!-- Mobile Nav -->
-  <nav id="mobile-nav" class="md:hidden fixed inset-0 z-50 hidden">
+  <nav id="mobile-nav" class="lg:hidden fixed inset-0 z-50 hidden">
     <button id="mobile-overlay" class="overlay" aria-label="Close menu"></button>
     <div class="panel p-4 overflow-y-auto border-l border-white/10">
       <div class="flex items-center justify-between mb-4">
@@ -264,28 +227,25 @@
         <a href="#why" class="block py-3 text-base nav-link">Why Us</a>
         <a href="#about" class="block py-3 text-base nav-link">About</a>
         <a href="#contact" class="block py-3 text-base nav-link">Contacts</a>
+        <a href="https://esmera-talent-start.astute-gull-7418.chatgpt.site/" class="nav-link jobs-nav">Esmera Jobs</a>
       </div>
     </div>
   </nav>
 
   <!-- Hero -->
-  <section id="home" class="relative text-white parallax">
-    <div class="hero-image" id="hero-image" aria-hidden="true"></div>
-    <video class="hero-media" id="hero-video" autoplay muted playsinline loop preload="auto" poster="./assets/images/hero.jpg" aria-hidden="true" disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback">
-      <source src="./assets/videos/hero.mp4" type="video/mp4" />
-    </video>
-    <div class="hero-cinematic"></div>
-
-    <div class="mx-auto container-narrow px-4 py-24 md:py-32">
-      <div class="max-w-3xl">
-        <h1 class="sr-only">ESMERA GLOBAL SOLUTIONS</h1>
-        <p class="mt-5 text-lg md:text-xl font-extrabold uppercase tracking-wide" data-i18n="hero-sub"></p>
-        <p class="mt-3 text-base md:text-lg" data-i18n="hero-sub-2"></p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="#contact" class="btn btn-primary" data-i18n="cta1"></a>
-          <a href="#services" class="btn btn-secondary" data-i18n="cta2"></a>
-        </div>
+  <section id="home" class="container-narrow mx-auto" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title" data-i18n="hero-sub">Energy and industrial recruitment</h1>
+      <p data-i18n="hero-sub-2"></p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary" data-i18n="cta1">Discuss your hiring needs</a>
+        <a href="https://esmera-talent-start.astute-gull-7418.chatgpt.site/jobs" class="btn btn-secondary" data-i18n="cta2">Browse vacancies</a>
       </div>
+    </div>
+    <div class="hero-media">
+      <video controls playsinline preload="metadata" poster="./assets/images/hero-preview.jpg" aria-label="Esmera Global Solutions">
+        <source src="./assets/videos/hero.mp4" type="video/mp4" />
+      </video>
     </div>
   </section>
 
@@ -374,10 +334,13 @@
   {
     "en": {
       "nav": ["Home","Strategy","Services","Why Us","About","Contacts"],
-      "heroSub": "POWERED BY INDUSTRY EXPERTS: GLOBAL RECRUITMENT & CONSULTING FOR THE ENERGY AND PROJECTS",
-      "heroSub2": "We deliver specialist recruitment and workforce development solutions tailored to the needs of large-scale construction and energy, covering recruitment, executive search, project-based staffing, O&M workforce support and certification-ready training programs that strengthen local capabilities.",
-      "cta1": "Get your quote today",
-      "cta2": "Explore services",
+      "languageLabel": "Language",
+      "menuOpen": "Open menu",
+      "menuClose": "Close menu",
+      "heroSub": "Energy and industrial recruitment",
+      "heroSub2": "We recruit specialists and executives for energy, industrial and engineering projects. We also provide project staffing, operations and maintenance support, and corporate training.",
+      "cta1": "Discuss your hiring needs",
+      "cta2": "Browse vacancies",
       "strategyTitle": "Our Strategy",
       "strategyLead": "Our strategy is built on four key pillars:",
       "strategyItems": [
@@ -438,10 +401,13 @@
     },
     "ru": {
       "nav": ["Главная","Стратегия","Услуги","Почему мы","О нас","Контакты"],
-      "heroSub": "СОЗДАНО ОТРАСЛЕВЫМИ ЭКСПЕРТАМИ: ГЛОБАЛЬНЫЙ РЕКРУТМЕНТ И КОНСАЛТИНГ ДЛЯ ЭНЕРГЕТИКИ И ПРОЕКТИРОВАНИЯ",
-      "heroSub2": " Мы предоставляем специализированные решения в области подбора персонала и развития кадров для крупных строительных и энергетических компаний. Наши услуги включают подбор руководителей и ключевых специалистов, проектный аутстаффинг, аутсорсинг, подбор персонала для технической поддержки и эксплуатации энергетических объектов, а также обучающие программы с возможностью сертификации.",
-      "cta1": "Получить расчёт стоимости",
-      "cta2": "Посмотреть услуги",
+      "languageLabel": "Язык",
+      "menuOpen": "Открыть меню",
+      "menuClose": "Закрыть меню",
+      "heroSub": "Подбор специалистов для энергетики и промышленности",
+      "heroSub2": "Подбираем специалистов и руководителей для энергетических, промышленных и инжиниринговых проектов. Помогаем комплектовать проектные команды, обеспечивать эксплуатацию и техническое обслуживание, организовывать корпоративное обучение.",
+      "cta1": "Обсудить подбор",
+      "cta2": "Смотреть вакансии",
       "strategyTitle": "Наша стратегия",
       "strategyLead": "Наша стратегия строится на четырёх столпах:",
       "strategyItems": [
@@ -502,10 +468,13 @@
     },
     "KZ": {
       "nav": ["Басты бет","Стратегия","Қызметтер","Неге біз","Біз туралы","Байланыс"],
-      "heroSub": "САЛА МАМАНДАРЫ ҚҰРҒАН: ЭНЕРГЕТИКА МЕН ЖОБАЛАУ САЛАСЫНА АРНАЛҒАН ЖАҺАНДЫҚ РЕКРУТМЕНТ ПЕН КОНСАЛТИНГ.",
-      "heroSub2": "Біз ірі құрылыс және энергетика компаниялары үшін кадрларды іріктеу мен жұмыс күшін дамыту бойынша мамандандырылған шешімдерді ұсынамыз. Қызметтерімізге басшылар мен негізгі мамандарды іріктеу, жобалық аутстаффинг, аутсорсинг, энергетикалық нысандарды техникалық қолдау және пайдалану үшін кадрларды іріктеу, сондай-ақ сертификаттауға дайын оқыту бағдарламалары кіреді.",
-      "cta1": "Бағаны есептеу",
-      "cta2": "Қызметтерді қарау",
+      "languageLabel": "Тіл",
+      "menuOpen": "Мәзірді ашу",
+      "menuClose": "Мәзірді жабу",
+      "heroSub": "Энергетика мен өнеркәсіпке маман іріктеу",
+      "heroSub2": "Энергетика, өнеркәсіп және инжиниринг жобаларына мамандар мен басшыларды іріктейміз. Жобалық командаларды жасақтауға, нысандарды пайдалану мен техникалық қызмет көрсетуге және корпоративтік оқытуға көмектесеміз.",
+      "cta1": "Маман іріктеуді талқылау",
+      "cta2": "Бос жұмыс орындарын қарау",
       "strategyTitle": "Біздің стратегия",
       "strategyLead": "Төрт негізгі тірекке негізделген:",
       "strategyItems": [
@@ -569,58 +538,6 @@
 
   <script>
   'use strict';
-
-  /* Hero video init */
-  (function initHeroVideo(){
-    const v = document.getElementById('hero-video');
-    const img = document.getElementById('hero-image');
-    if(!v){ return; }
-    v.muted = true;
-    v.playsInline = true;
-    v.setAttribute('playsinline','');
-
-    const hideImage = ()=>{ if(img) img.style.opacity='0'; };
-    const showImage = ()=>{ if(img) img.style.opacity='1'; };
-
-    const tryPlay = () => {
-      if (v.paused) v.play().then(hideImage).catch(()=>{ showImage(); });
-    };
-
-    if (document.readyState !== 'loading') {
-      tryPlay();
-    } else {
-      document.addEventListener('DOMContentLoaded', tryPlay, {once:true});
-    }
-
-    ['touchstart','pointerdown','click'].forEach(ev =>
-      document.addEventListener(ev, () => { tryPlay(); }, {once:true, passive:true})
-    );
-
-    if ('IntersectionObserver' in window){
-      const io = new IntersectionObserver((ents)=>{
-        ents.forEach(e=>{
-          if(e.isIntersecting){ tryPlay(); }
-          else { v.pause(); showImage(); }
-        });
-      }, {threshold: 0.15});
-      io.observe(v);
-    }
-
-    v.addEventListener('playing', hideImage);
-    v.addEventListener('error', showImage);
-
-    try {
-      const dataReduce = matchMedia('(prefers-reduced-data: reduce)');
-      if (dataReduce.matches) { v.preload = 'metadata'; showImage(); }
-      const motionReduce = matchMedia('(prefers-reduced-motion: reduce)');
-      if (motionReduce.matches) { v.removeAttribute('autoplay'); showImage(); }
-    } catch {}
-
-    if (window.innerWidth >= 768) {
-      const home = document.getElementById('home');
-      if (home) home.classList.add('parallax');
-    }
-  })();
 
   /* i18n parse (BOM-safe) */
   const dataEl = document.getElementById('i18n-data');
@@ -689,7 +606,7 @@
         const title = parts.shift();
         const desc = parts.join(' — ');
         const h = document.createElement('h3');
-        h.className='font-bold text-lg metallic flex items-center gap-2';
+        h.className='font-bold text-lg flex items-center gap-2';
         const hi = document.createElement('i');
         const stratIcons = ['globe-2','sprout','graduation-cap','user-cog'];
         hi.setAttribute('data-lucide', stratIcons[idx % stratIcons.length]);
@@ -716,7 +633,7 @@
         const card = document.createElement('div');
         card.className = 'plate p-6';
         const h = document.createElement('h3');
-        h.className='font-bold text-lg metallic flex items-center gap-2';
+        h.className='font-bold text-lg flex items-center gap-2';
         const hi = document.createElement('i');
         hi.setAttribute('data-lucide', ['search','calendar','users','globe','file-text','graduation-cap'][i % 6] || 'star');
         hi.className='w-4 h-4';
@@ -798,7 +715,14 @@
     }
 
     // lang attribute
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === 'KZ' ? 'kk' : lang;
+    const languageSelect = document.getElementById('site-language');
+    languageSelect.value = lang;
+    languageSelect.setAttribute('aria-label', L.languageLabel || 'Language');
+    document.getElementById('mobile-menu-btn').setAttribute('aria-label', L.menuOpen || 'Open menu');
+    for (const id of ['mobile-overlay', 'mobile-close']) {
+      document.getElementById(id).setAttribute('aria-label', L.menuClose || 'Close menu');
+    }
 
     // hydrate icons
     if (window.lucide && window.lucide.createIcons) {
@@ -808,15 +732,16 @@
 
   /* Init */
   (function init(){
-    const initial = 'en';
+    const requestedLanguage = new URLSearchParams(location.search).get('lang');
+    const initial = ['en', 'ru', 'KZ'].includes(requestedLanguage) ? requestedLanguage : 'en';
     try { render(initial); } catch(e){ console.error('Render error on init', e); }
 
-    // language buttons
-    Array.from(document.querySelectorAll('[data-lang-btn]')).forEach(btn => {
-      btn.addEventListener('click', () => {
-        const lang = btn.getAttribute('data-lang-btn') || 'en';
-        render(lang);
-      });
+    const languageSelect = document.getElementById('site-language');
+    languageSelect.addEventListener('change', () => {
+      render(languageSelect.value);
+      const url = new URL(location.href);
+      url.searchParams.set('lang', languageSelect.value);
+      history.replaceState(history.state, '', url);
     });
 
     // mobile nav
@@ -838,6 +763,12 @@
     if (mobileBtn && mobileNav){
       mobileBtn.addEventListener('click', () => setMobile(!mobileNav.classList.contains('open')));
     }
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => setMobile(false));
+    });
+    matchMedia('(min-width: 1024px)').addEventListener('change', event => {
+      if (event.matches) setMobile(false);
+    });
     if (mobileOverlay){ mobileOverlay.addEventListener('click', () => setMobile(false)); }
     if (mobileClose){ mobileClose.addEventListener('click', () => setMobile(false)); }
     document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') setMobile(false); });
